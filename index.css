@@ -1,0 +1,185 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Inter:ital,wght@0,300..700;1,300..700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+  --font-display: "DM Serif Display", serif;
+}
+
+/* Global resets for Sophisticated Dark style */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior-y: none;
+}
+
+body {
+  background-color: #050505 !important;
+  color: #E5E5E5 !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+::-webkit-scrollbar-thumb {
+  background: #262626;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #404040;
+}
+
+/* Override utility colors to enforce the Sophisticated Dark palette without breaking React layout bindings */
+.bg-\[\#060709\] {
+  background-color: #050505 !important;
+}
+
+/* Original dark layouts & overrides if any */
+.bg-zinc-950\/45,
+.bg-zinc-950\/40,
+.bg-\[\#0b0d12\]\/92,
+.bg-\[\#0b0d12\]\/60,
+.bg-\[\#0b0d12\]\/20,
+.bg-\[\#0b0d12\] {
+  background-color: #080808 !important;
+}
+
+/* Nav & header bar background overrides */
+header,
+.bg-black\/75 {
+  background-color: #0A0A0A !important;
+}
+
+/* Card, list and input background overrides */
+.bg-\[\#0f1119\]\/40,
+.bg-\[\#0f1119\]\/60 {
+  background-color: rgba(17, 17, 17, 0.4) !important;
+}
+
+.bg-\[\#0f1119\],
+.bg-zinc-900\/40,
+.bg-zinc-900\/45,
+.bg-zinc-950\/40 {
+  background-color: #111111 !important;
+}
+
+/* Border overrides */
+.border-zinc-800,
+.border-zinc-850,
+.border-zinc-900,
+.border-zinc-900\/55,
+.border-zinc-900\/60,
+.border-zinc-800\/40,
+.border-zinc-800\/60,
+.border-zinc-805,
+.border-zinc-800\/80 {
+  border-color: #262626 !important;
+}
+
+/* Selection and Accent colors (Lime references -> Indigo/Violet) */
+::selection,
+.selection\:bg-lime-400,
+.selection\:bg-lime-400\/30 {
+  background-color: rgba(99, 102, 241, 0.3) !important;
+  color: #E5E5E5 !important;
+}
+
+.bg-lime-400 {
+  background-color: #4f46e5 !important;
+  color: #FFFFFF !important;
+}
+.hover\:bg-lime-300:hover {
+  background-color: #6366f1 !important;
+  color: #FFFFFF !important;
+}
+
+.text-lime-400 {
+  color: #818cf8 !important;
+}
+.hover\:text-lime-300:hover {
+  color: #a5b4fc !important;
+}
+
+.border-lime-400 {
+  border-color: #4f46e5 !important;
+}
+.border-lime-400\/40 {
+  border-color: rgba(99, 102, 241, 0.4) !important;
+}
+.border-lime-500 {
+  border-color: #6366f1 !important;
+}
+.bg-lime-400\/10 {
+  background-color: rgba(99, 102, 241, 0.1) !important;
+}
+.bg-lime-400\/15 {
+  background-color: rgba(99, 102, 241, 0.15) !important;
+}
+
+.text-red-400 {
+  color: #f87171 !important;
+}
+
+/* Gradients */
+.from-lime-400 {
+  --tw-gradient-from: #4f46e5 !important; /* Indigo-600 */
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to, rgba(79, 70, 229, 0)) !important;
+}
+.to-lime-500 {
+  --tw-gradient-to: #a78bfa !important; /* Violet-400 */
+}
+.to-emerald-300 {
+  --tw-gradient-to: #818cf8 !important; /* Indigo-400 */
+}
+
+/* Shading adjustments for text on color buttons */
+.bg-lime-400,
+.bg-gradient-to-r,
+.bg-gradient-to-tr {
+  color: #FFFFFF !important;
+}
+
+/* If text-black is coupled with bg-lime-400, inside theme swap it to text-white */
+.bg-lime-400.text-black,
+.bg-lime-400 .text-black,
+.bg-gradient-to-r.text-black {
+  color: #FFFFFF !important;
+}
+
+/* Override animate-glow shadow color */
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(99, 102, 241, 0.5), 0 0 60px rgba(99, 102, 241, 0.25);
+  }
+}
+
+.animate-glow {
+  animation: glow 3s ease-in-out infinite;
+}
+
+.animate-tb {
+  animation: tb 1.2s infinite;
+}
+
+@keyframes tb {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-6px); }
+}
+
+.h-full { height: 100%; }
+.w-full { width: 100%; }
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.flex-1 { flex: 1 1 0%; }
